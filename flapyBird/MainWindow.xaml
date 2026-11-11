@@ -7,9 +7,22 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <ListBox x:Name="palyaklista" HorizontalAlignment="Center" Height="220" Margin="0,142,0,0" VerticalAlignment="Top" Width="216" SelectionChanged="palyaklista_SelectionChanged"/>
-        <TextBlock HorizontalAlignment="Center" Height="81" Margin="0,33,0,0" TextWrapping="Wrap" Text="Flappy Bird" VerticalAlignment="Top" Width="256" FontSize="45"/>
-        <TextBox x:Name="Start" HorizontalAlignment="Left" Height="48" Margin="105,169,0,0" TextWrapping="Wrap" Text="Start" VerticalAlignment="Top" Width="138" TextChanged="TextBox_TextChanged"/>
-
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <ListBox x:Name="palyaklista" HorizontalAlignment="Center" Height="220" Margin="0,142,0,0" VerticalAlignment="Top" Width="216" SelectionChanged="Kivalasztott_palya"/>
+        <TextBlock x:Name="Title" Height="81" Margin="0,33,0,0" TextWrapping="Wrap" Text="Flappy Bird" VerticalAlignment="Top" Width="256" FontSize="45"/>
+        <Button x:Name="Start" Content="start" HorizontalAlignment="Left" Height="73" Margin="81,195,0,0" VerticalAlignment="Top" Width="139" Click="Button_Click" FontSize="50"/>
+  
+        <Canvas x:Name="palya" Background="AliceBlue" Margin="0,10,0,10" Grid.RowSpan="2">
+            <Button x:Name="Flappy" Width="45" Height="45"  Canvas.Left="20" Canvas.Top="150">
+                <Button.Content>
+                    <Image Source="/R.png"></Image>
+                </Button.Content>
+            </Button>
+        </Canvas>
     </Grid>
+
+    
 </Window>

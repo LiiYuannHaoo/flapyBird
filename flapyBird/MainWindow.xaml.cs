@@ -16,19 +16,33 @@ namespace flapyBird
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<string> palyak = new List<string>() { "Sima", "Esős", "Ködös", "Esős és Ködös" };
+        string KivalasztottPalya;
         public MainWindow()
         {
             InitializeComponent();
+            palyaklista.ItemsSource = palyak;
         }
 
-        private void palyaklista_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
 
+        private void Kivalasztott_palya(object sender, SelectionChangedEventArgs e)
+        {
+            string[] kivalasztott = palyaklista.SelectedItems.ToString().Split(",");
+            KivalasztottPalya = kivalasztott[0];
         }
 
-        private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
+        private void Button_Click(object sender, RoutedEventArgs e)
         {
+            if (sender != null)
+            {
+                Start.Visibility = Visibility.Collapsed;
+                palyaklista.Visibility = Visibility.Collapsed;
+                Title.Visibility = Visibility.Collapsed;
 
+                palya.Visibility = Visibility.Visible;
+                Flappy.Visibility = Visibility.Visible;
+
+            }
         }
     }
 }
