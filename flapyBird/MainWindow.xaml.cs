@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace flapyBird
 {
@@ -18,11 +19,21 @@ namespace flapyBird
     {
         List<string> palyak = new List<string>() { "Sima", "Esős", "Ködös", "Esős és Ködös" };
         string KivalasztottPalya;
+        private DispatcherTimer timer;
+        private Random r = new Random();
+
         public MainWindow()
         {
             InitializeComponent();
             palyaklista.ItemsSource = palyak;
+            timer = new DispatcherTimer();
+            timer.Interval = TimeSpan.FromMilliseconds(20);
+            timer.Tick += Timer_Tick;
         }
+        private void Timer_Tick(object? sender, EventArgs e)
+        {
+        }
+
 
 
         private void Kivalasztott_palya(object sender, SelectionChangedEventArgs e)
