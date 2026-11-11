@@ -1,0 +1,15 @@
+﻿<Window x:Class="flapyBird.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:flapyBird"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <ListBox x:Name="palyaklista" HorizontalAlignment="Center" Height="220" Margin="0,142,0,0" VerticalAlignment="Top" Width="216" SelectionChanged="palyaklista_SelectionChanged"/>
+        <TextBlock HorizontalAlignment="Center" Height="81" Margin="0,33,0,0" TextWrapping="Wrap" Text="Flappy Bird" VerticalAlignment="Top" Width="256" FontSize="45"/>
+        <TextBox x:Name="Start" HorizontalAlignment="Left" Height="48" Margin="105,169,0,0" TextWrapping="Wrap" Text="Start" VerticalAlignment="Top" Width="138" TextChanged="TextBox_TextChanged"/>
+
+    </Grid>
+</Window>
