@@ -5,24 +5,31 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:flapyBird"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="450" Width="800"
+        KeyDown="Mozog">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="350"/>
+            <RowDefinition Height="50"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <ListBox x:Name="palyaklista" HorizontalAlignment="Center" Height="220" Margin="0,142,0,0" VerticalAlignment="Top" Width="216" SelectionChanged="Kivalasztott_palya"/>
-        <TextBlock x:Name="Title" Height="81" Margin="0,33,0,0" TextWrapping="Wrap" Text="Flappy Bird" VerticalAlignment="Top" Width="256" FontSize="45"/>
-        <Button x:Name="Start" Content="start" HorizontalAlignment="Left" Height="73" Margin="81,195,0,0" VerticalAlignment="Top" Width="139" Click="Button_Click" FontSize="50"/>
-  
+
         <Canvas x:Name="palya" Background="AliceBlue" Margin="0,10,0,10" Grid.RowSpan="2">
-            <Button x:Name="Flappy" Width="45" Height="45"  Canvas.Left="20" Canvas.Top="150">
+            <ListBox x:Name="palyaklista" HorizontalAlignment="Left" Height="220" VerticalAlignment="Top" Width="216" SelectionChanged="Kivalasztott_palya" Visibility="Visible" Canvas.Left="292" Canvas.Top="122"/>
+            <TextBlock x:Name="Title" Height="81" TextWrapping="Wrap" Text="Flappy Bird" VerticalAlignment="Center" Width="256" FontSize="45" Visibility="Visible" Cursor="Hand" Canvas.Left="272" Canvas.Top="36" HorizontalAlignment="Center"/>
+
+            <Button x:Name="Flappy" Width="30" Height="30" Canvas.Left="30" Canvas.Bottom="200" Visibility="Collapsed">
                 <Button.Content>
-                    <Image Source="/R.png"></Image>
+                    <Image Source="/R.png" RenderTransformOrigin="0.893,3.713"></Image>
                 </Button.Content>
             </Button>
+            <Button x:Name="Start" Content="start" HorizontalAlignment="Left" Height="73" Margin="81,195,0,0" VerticalAlignment="Top" Width="139" Click="Button_Click" FontSize="50" Visibility="Visible"/>
+
         </Canvas>
+        <Rectangle x:Name="tavolsagOszlop" HorizontalAlignment="Left" Height="435" Margin="786,5,0,0" Grid.RowSpan="3" Stroke="Black" VerticalAlignment="Top" Width="14" Visibility="Collapsed"/>
+
     </Grid>
 
-    
+
 </Window>
